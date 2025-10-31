@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Hub</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+
+<body>
+  <header class="header">
+    <h3>Built-in AI Research Hub</h3>
+    <div class="theme-switcher">
+      <input type="checkbox" id="theme-toggle" class="theme-toggle-checkbox" aria-label="Toggle dark mode">
+      <label for="theme-toggle" class="theme-toggle-label"></label>
+    </div>
+  </header>
+
+  <nav class="tab-nav">
+    <button id="ai-tools-tab" class="tab-btn active" data-container="tools">AI Tools</button>
+    <button id="scratchpad-tab" class="tab-btn" data-container="scratchpad">Scratchpad</button>
+    <button id="interact-tab" class="tab-btn" data-container="interact">Interact AI</button>
+  </nav>
+
+  <div data-view-container="tools" class="active">
+    <div data-view="translator" role="region" aria-labelledby="translator-heading">
+      <div class="form-group">
+        <label for="language-select" id="translator-heading">Translate to:</label>
+        <select id="language-select" class="form-control"></select>
+      </div>
+      <button id="translate-btn" class="btn btn-primary">Translate</button>
+    </div>
+
+    <div data-view="writer" role="region" aria-labelledby="writer-heading">
+      <div class="form-group">
+        <label for="topic-textarea" id="writer-heading">Your Topic:</label>
+        <textarea id="topic-textarea" class="form-control"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="task-select">Task:</label>
+        <select id="task-select" class="form-control">
+          </select>
+      </div>
+      <button id="generate-btn" class="btn btn-primary">Generate</button>
+    </div>
+    
+    <div data-view="controls" class="active">
+      <p>Right-click text or an image on any webpage to use the hub.</p>
+    </div>
+
+    <div data-view="loading" id="loading" aria-live="polite">
+      <div class="loader"></div>
+      <span id="loading-message">Working on it...</span>
+    </div>
+
+    <div data-view="result" id="result-container" role="region" aria-live="polite">
+      <div id="result"></div>
+      <div class="result-actions">
+        <button id="listen-btn" class="btn btn-info">Listen</button>
+        <button id="stop-btn" class="btn btn-danger">Stop</button>
+        <button id="copy-btn" class="btn btn-success">Copy</button>
+        <button id="save-btn" class="btn btn-secondary">Save to Scratchpad</button>
+      </div>
+    </div>
+  </div>
+
+  <div data-view-container="scratchpad">
+    <div class="scratchpad-header">
+      <label for="scratchpad-area">Your Research Notes</label>
+      <div>
+        <button id="copy-scratchpad-btn" class="btn btn-success">Copy All</button>
+        <button id="clear-scratchpad-btn" class="btn btn-danger">Clear All</button>
+      </div>
+    </div>
+    <textarea id="scratchpad-area" class="form-control"></textarea>
+  </div>
+
+  <div data-view-container="interact">
+    <div id="chat-log">
+      <div class="chat-message model">
+        <p>Hello! I'm Gemini. Ask me anything, or right-click a page and select "Chat about this page..." to get started.</p>
+      </div>
+    </div>
+    <div id="chat-loading" style="display: none;">
+      <div class="loader"></div>
+      <span>Gemini is thinking...</span>
+    </div>
+    <div class="chat-input-area">
+      <textarea id="chat-input" class="form-control" placeholder="Ask Gemini..."></textarea>
+      <button id="chat-send-btn" class="btn btn-primary">Send</button>
+    </div>
+  </div>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

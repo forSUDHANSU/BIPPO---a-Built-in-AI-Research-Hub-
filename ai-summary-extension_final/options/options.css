@@ -1,0 +1,234 @@
+/* --- Global Styles & Variables (Light Mode by default) --- */
+:root {
+  --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Light Theme */
+  --bg-color: #f9f9f9;
+  --card-bg-color: #ffffff;
+  --border-color: #ddd;
+  --text-color: #333;
+  --text-color-light: #555;
+  --shadow-color: rgba(66, 133, 244, 0.2);
+
+  /* Brand/Action Colors */
+  --primary-color: #4285f4;
+  --primary-color-dark: #3367d6;
+  --success-color: #34a853;
+  --danger-color: #d93025;
+
+  --border-radius: 8px;
+  --transition-speed: 0.2s;
+}
+
+/* --- Dark Mode Variables --- */
+:root[data-theme="dark"] {
+  --bg-color: #202124;
+  --card-bg-color: #303134;
+  --border-color: #5f6368;
+  --text-color: #e8eaed;
+  --text-color-light: #bdc1c6;
+  --shadow-color: rgba(138, 180, 248, 0.2);
+
+  --primary-color: #8ab4f8;
+  --primary-color-dark: #aecbfa;
+  --success-color: #81c995;
+  --danger-color: #f28b82;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  line-height: 1.6;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  margin: 0;
+  min-height: 100vh;
+  transition: background-color var(--transition-speed) ease,
+    color var(--transition-speed) ease;
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h3 {
+  margin: 0;
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+/* --- Header & Theme Toggle --- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background-color: var(--card-bg-color);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+:root[data-theme="dark"] .header {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.theme-toggle-checkbox {
+  display: none;
+}
+
+.theme-toggle-label {
+  display: block;
+  width: 44px;
+  height: 24px;
+  background-color: #ccc;
+  border-radius: 12px;
+  cursor: pointer;
+  position: relative;
+  transition: background-color var(--transition-speed) ease;
+}
+
+.theme-toggle-label::after {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: white;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: left var(--transition-speed) ease,
+    background-color var(--transition-speed) ease;
+}
+
+.theme-toggle-checkbox:checked + .theme-toggle-label {
+  background-color: var(--primary-color);
+}
+
+.theme-toggle-checkbox:checked + .theme-toggle-label::after {
+  left: 22px;
+}
+
+/* --- Forms & Controls --- */
+.form-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-weight: 500;
+  font-size: 1.1em;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  font-family: var(--font-family);
+  font-size: 1em;
+  background-color: var(--card-bg-color);
+  color: var(--text-color);
+  transition: border-color var(--transition-speed) ease,
+    box-shadow var(--transition-speed) ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px var(--shadow-color);
+}
+
+.help-text {
+  font-size: 0.9em;
+  color: var(--text-color-light);
+  margin: 0;
+}
+
+.help-text a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+.help-text a:hover {
+  text-decoration: underline;
+}
+
+/* --- Buttons --- */
+.btn {
+  border: none;
+  padding: 10px 16px;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1em;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: var(--bg-color, #fff);
+  min-width: 120px;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-color-dark);
+}
+
+.btn-primary:disabled {
+  background-color: var(--success-color);
+  cursor: not-allowed;
+}
+
+/* --- Status Message --- */
+.status-message {
+  margin-top: 15px;
+  font-weight: 600;
+  color: var(--success-color);
+}
+
+/* --- NEW STYLES --- */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: 32px 0;
+}
+
+.settings-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 16px;
+  background-color: var(--card-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+}
+
+.settings-text {
+  flex-grow: 1;
+  margin-right: 20px;
+}
+
+.settings-text label {
+  font-weight: 500;
+  font-size: 1.1em;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.settings-text .help-text {
+  font-size: 0.9em;
+  margin: 0;
+}

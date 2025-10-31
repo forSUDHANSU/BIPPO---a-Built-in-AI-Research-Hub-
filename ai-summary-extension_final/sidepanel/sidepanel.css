@@ -1,0 +1,434 @@
+/* --- Global Styles & Variables (Light Mode by default) --- */
+:root {
+  --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Light Theme */
+  --bg-color: #f9f9f9;
+  --card-bg-color: #ffffff;
+  --border-color: #ddd;
+  --text-color: #333;
+  --text-color-light: #555;
+  --shadow-color: rgba(66, 133, 244, 0.2);
+
+  /* Brand/Action Colors */
+  --primary-color: #4285f4;
+  --primary-color-dark: #3367d6;
+  --success-color: #34a853;
+  --success-color-dark: #2e8b57;
+  --danger-color: #d93025;
+  --danger-color-dark: #a52714;
+  --secondary-color: #5f6368;
+  --secondary-color-dark: #9aa0a6;
+  --info-color: #1a73e8;
+  --info-color-dark: #174ea6;
+
+  --border-radius: 8px;
+  --transition-speed: 0.2s;
+}
+
+/* --- Dark Mode Variables --- */
+:root[data-theme="dark"] {
+  --bg-color: #202124;
+  --card-bg-color: #303134;
+  --border-color: #5f6368;
+  --text-color: #e8eaed;
+  --text-color-light: #bdc1c6;
+  --shadow-color: rgba(138, 180, 248, 0.2);
+
+  --primary-color: #8ab4f8;
+  --primary-color-dark: #aecbfa;
+  --success-color: #81c995;
+  --success-color-dark: #a8dab5;
+  --danger-color: #f28b82;
+  --danger-color-dark: #f6a9a5;
+  --secondary-color: #bdc1c6;
+  --secondary-color-dark: #e8eaed;
+  --info-color: #8ab4f8;
+  --info-color-dark: #aecbfa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  padding: 16px;
+  line-height: 1.6;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h3 {
+  margin: 0;
+  color: var(--primary-color);
+  font-weight: 600;
+  font-size: 1.1em;
+}
+
+/* --- Header & Theme Toggle --- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.theme-toggle-checkbox {
+  display: none;
+}
+
+.theme-toggle-label {
+  display: block;
+  width: 44px;
+  height: 24px;
+  background-color: #ccc;
+  border-radius: 12px;
+  cursor: pointer;
+  position: relative;
+  transition: background-color var(--transition-speed) ease;
+}
+
+.theme-toggle-label::after {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: white;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: left var(--transition-speed) ease,
+    background-color var(--transition-speed) ease;
+}
+
+.theme-toggle-checkbox:checked + .theme-toggle-label {
+  background-color: var(--primary-color);
+}
+
+.theme-toggle-checkbox:checked + .theme-toggle-label::after {
+  left: 22px;
+}
+
+/* --- Tab Navigation --- */
+.tab-nav {
+  display: flex;
+  border-bottom: 2px solid var(--border-color);
+  margin-bottom: 16px;
+}
+.tab-btn {
+  font-family: var(--font-family);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border: none;
+  background-color: transparent;
+  color: var(--text-color-light);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px; /* Aligns with parent border */
+  flex-grow: 1;
+}
+.tab-btn:hover {
+  color: var(--text-color);
+}
+.tab-btn.active {
+  color: var(--primary-color);
+  border-bottom-color: var(--primary-color);
+}
+
+/* --- View Containers --- */
+[data-view-container] {
+  display: none;
+  flex-direction: column;
+  flex-grow: 1;
+  overflow-y: auto; /* Allows container to scroll if content overflows */
+}
+[data-view-container].active {
+  display: flex;
+}
+/* Fix for flexbox + overflow */
+[data-view-container="interact"] {
+  min-height: 0; 
+}
+
+
+/* --- UI View Management (With fade transition) --- */
+[data-view] {
+  display: none; /* All views hidden by default */
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0;
+  transition: opacity var(--transition-speed) ease;
+}
+
+[data-view].active {
+  display: flex; /* Active view is shown */
+  opacity: 1;
+}
+
+/* --- Forms & Controls --- */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.form-group label {
+  font-weight: 500;
+}
+.form-control {
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  font-family: var(--font-family);
+  font-size: 14px;
+  background-color: var(--card-bg-color);
+  color: var(--text-color);
+  transition: border-color var(--transition-speed) ease,
+    box-shadow var(--transition-speed) ease;
+}
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px var(--shadow-color);
+}
+textarea.form-control {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* --- Buttons --- */
+.btn {
+  border: none;
+  padding: 10px 16px;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn-primary {
+  background-color: var(--primary-color);
+  color: var(--bg-color, #fff); /* Fallback for light mode */
+}
+:root[data-theme="light"] .btn-primary {
+  color: #fff;
+}
+.btn-primary:hover {
+  background-color: var(--primary-color-dark);
+}
+
+.btn-success {
+  background-color: var(--success-color);
+  color: #fff;
+}
+:root[data-theme="dark"] .btn-success {
+  color: var(--bg-color);
+}
+.btn-success:hover {
+  background-color: var(--success-color-dark);
+}
+
+.btn-secondary {
+  background-color: var(--secondary-color);
+  color: var(--bg-color, #fff);
+}
+:root[data-theme="light"] .btn-secondary {
+  color: #fff;
+}
+.btn-secondary:hover {
+  background-color: var(--secondary-color-dark);
+}
+
+.btn-danger {
+  background-color: var(--danger-color);
+  color: #fff;
+}
+.btn-danger:hover {
+  background-color: var(--danger-color-dark);
+}
+
+.btn-info {
+  background-color: var(--info-color);
+  color: #fff;
+}
+.btn-info:hover {
+  background-color: var(--info-color-dark);
+}
+
+
+/* --- Loading Indicator --- */
+#loading {
+  color: var(--text-color-light);
+  margin: 20px 0;
+  text-align: center;
+  /* display: none; */ /* Managed by JS */
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.loader {
+  border: 4px solid var(--card-bg-color);
+  border-top: 4px solid var(--primary-color);
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  animation: spin 1s linear infinite;
+  display: inline-block;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* --- Result Container --- */
+#result-container {
+  flex-grow: 1;
+  gap: 10px;
+  /* display: none; */ /* Managed by JS */
+}
+#result {
+  flex-grow: 1;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  background-color: var(--card-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: 12px;
+  overflow-y: auto;
+  min-height: 150px;
+  color: var(--text-color);
+}
+.result-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+#listen-btn,
+#stop-btn,
+#copy-btn,
+#save-btn {
+  display: none; /* Managed by JS */
+}
+#stop-btn.active,
+#listen-btn.active {
+  display: block;
+}
+
+
+/* --- Scratchpad --- */
+.scratchpad-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.scratchpad-header label {
+  font-size: 1.1em;
+  font-weight: 500;
+}
+.scratchpad-header .btn {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+.scratchpad-header div {
+  display: flex;
+  gap: 8px;
+}
+#scratchpad-area {
+  flex-grow: 1;
+  min-height: 400px;
+  resize: vertical;
+}
+
+/* --- Interact AI Chat --- */
+#chat-log {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 10px;
+  background-color: var(--card-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.chat-message {
+  padding: 10px 14px;
+  border-radius: 12px;
+  max-width: 85%;
+  word-wrap: break-word;
+}
+.chat-message p {
+  margin: 0;
+  white-space: pre-wrap; /* Respects newlines */
+}
+.chat-message.user {
+  background-color: var(--primary-color);
+  color: #fff;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+:root[data-theme="light"] .chat-message.user {
+  color: #fff;
+}
+:root[data-theme="dark"] .chat-message.user {
+  color: var(--bg-color);
+}
+
+.chat-message.model {
+  background-color: var(--card-bg-color);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+#chat-loading {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-color-light);
+  padding: 10px 0;
+}
+.chat-input-area {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  align-items: flex-end;
+}
+#chat-input {
+  flex-grow: 1;
+  min-height: 44px;
+  max-height: 150px;
+  resize: vertical;
+  padding: 10px;
+  line-height: 1.4;
+}
+#chat-send-btn {
+  height: 44px;
+}
+
+.error {
+  color: var(--danger-color);
+  font-weight: bold;
+}
+
+/* --- Fix for visible inactive tabs --- */
+[data-view-container] {
+  display: none;
+}
+
+[data-view-container].active {
+  display: flex;
+}
